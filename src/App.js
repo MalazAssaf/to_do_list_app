@@ -1,24 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import { Route, Routes } from "react-router-dom";
+import ToDoBox from "./Components/ToDoBox";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { pink, red } from "@mui/material/colors";
+import "@fontsource/alexandria";
+
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: red[500],
+      contrastText: "#fff",
+    },
+    secondary: {
+      main: pink[100],
+    },
+  },
+  typography: {
+    fontFamily: '"Alexandria", serif',
+  },
+});
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={theme}>
+      <div
+        className="App"
+        style={{
+          direction: "rtl",
+          backgroundColor: "rgb(25, 27, 31)",
+          height: "100vh",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <ToDoBox />
+      </div>
+    </ThemeProvider>
   );
 }
 
