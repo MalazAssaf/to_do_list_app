@@ -1,4 +1,4 @@
-import AddNewTask from "./AddNewTask";
+import ToDoTask from "./ToDoTask";
 import NavBar from "./NavBar";
 import { useTheme } from "@mui/material/styles";
 
@@ -9,7 +9,8 @@ export default function ToDoBox() {
     <div
       style={{
         background: "white",
-        width: "35%",
+        width: "500px",
+        margin: "0 20px",
         borderRadius: "10px",
         fontFamily: theme.typography.fontFamily,
         color: "rgba(0,0,0,0.87)",
@@ -27,7 +28,7 @@ export default function ToDoBox() {
         }}
       >
         <NavBar />
-        <AddNewTask />
+        <ToDoTask />
       </div>
     </div>
   );
