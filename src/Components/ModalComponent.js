@@ -10,7 +10,7 @@ export default function ModalComponent({
   closeTitle,
   confirmTitle,
   children,
-  DeleteTask,
+  handleAction,
   handleClose,
 }) {
   return (
@@ -21,7 +21,7 @@ export default function ModalComponent({
       </DialogContent>
       <DialogActions>
         <Button onClick={handleClose}>{closeTitle}</Button>
-        <Button onClick={DeleteTask} autoFocus>
+        <Button onClick={handleAction} autoFocus>
           {confirmTitle}
         </Button>
       </DialogActions>

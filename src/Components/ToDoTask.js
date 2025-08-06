@@ -7,33 +7,57 @@ import CheckIcon from "@mui/icons-material/Check";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import ModalComponent from "./ModalComponent";
+import Paper from "@mui/material/Paper";
 
-export default function AddNewTask() {
+export default function ToDoTask() {
   const [tasks, setTasks] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [selectedTaskIdForDelete, setSelectedTaskIdForDelete] = useState(null);
   const [selectedTaskIdForEdit, setSelectedTaskIdForEdit] = useState(null);
+  const [editData, setEditData] = useState({
+    title: "",
+    description: "",
+  });
 
   const handleAddTask = () => {
     const newTask = {
       id: Date.now(),
       title: inputValue,
+      description: "",
       isCompleted: false,
     };
     setTasks([...tasks, newTask]);
+    setInputValue("");
   };
 
   function handleDeleteTask(id) {
     setTasks([...tasks.filter((task) => task.id !== id)]);
   }
+
+  function handleEditTask(id) {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id
+          ? {
+              ...task,
+              title: editData.title,
+              description: editData.description,
+            }
+          : task
+      )
+    );
+    setSelectedTaskIdForEdit(null); // Closing edit modal
+    // setEditData({ title: "", description: "" }); // Removing the input from previous time
+  }
+
   // Handling Completing Click
-  // function handlingCompletingClick(id) {
-  //   setTasks(
-  //     tasks.map((task) =>
-  //       task.id === id ? { ...task, isCompleted: !task.isCompleted } : task
-  //     )
-  //   );
-  // }
+  function handlingCompletingClick(id) {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, isCompleted: !task.isCompleted } : task
+      )
+    );
+  }
 
   return (
     <Stack
@@ -50,109 +74,164 @@ export default function AddNewTask() {
           <Box
             key={task.id}
             sx={{
-              height: "80px",
+              padding: "10px",
+              overflow: "hidden",
               width: "90%",
-              padding: "0 10px",
               margin: "10px auto !important",
               bgcolor: "rgb(40 53 147)",
               color: "white",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
               borderRadius: 1,
-              boxShadow: 3,
-              transition: "transform 0.3s ease, box-shadow 0.3s ease",
-              // '&:hover': {
-              //   transform: 'scaleY(1.25)',
-              //   boxShadow: 6,
-              // },
+              transition: "all 0.3s ease",
+              "&:hover": {
+                transform: "scaleY(1.05)",
+                boxShadow: 6,
+              },
             }}
           >
-            <Typography variant="h6">{task.title}</Typography>
-
-            <Typography variant="h6">
+            <Box sx={{ transform: "scale(1)", transition: "none" }}>
               <div
                 style={{
                   display: "flex",
-                  gap: "5px",
-                  justifyContent: "flex-start",
+                  justifyContent: "space-between",
+                  alignItems: "center",
                 }}
               >
-                <Button
-                  variant="outlined"
-                  style={{
-                    background: "white",
-                    border: "3px solid rgb(139, 195, 74)",
-                    borderRadius: "50%",
-                    minWidth: "35px",
-                    padding: "5px",
+                <Typography
+                  variant="h6"
+                  sx={{
+                    textDecoration: task.isCompleted ? "line-through" : "none",
                   }}
                 >
-                  <CheckIcon style={{ color: "rgb(139, 195, 74)" }} />
-                </Button>
+                  {task.title}
+                </Typography>
 
-                <Button
-                  variant="outlined"
-                  style={{
-                    background: "white",
-                    border: "3px solid rgb(23, 105, 170)",
-                    borderRadius: "50%",
-                    minWidth: "35px",
-                    padding: "5px",
-                  }}
-                  onClick={() => setSelectedTaskIdForEdit(task.id)}
-                >
-                  <EditOutlinedIcon style={{ color: "rgb(178, 60, 23)" }} />
-                </Button>
-                {selectedTaskIdForEdit === task.id && (
-                  <ModalComponent
-                    title="تعديل مهمة"
-                    closeTitle="إغلاق"
-                    confirmTitle="تأكيد"
-                    DeleteTask={() => handleDeleteTask(task.id)}
-                    handleClose={() => setSelectedTaskIdForEdit(null)}
+                <Typography variant="h6">
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "5px",
+                      justifyContent: "flex-start",
+                    }}
                   >
-                    <TextField
-                      id="standard-basic"
-                      label="عنوان المهمة"
-                      variant="standard"
-                      style={{ width: "100%", marginBottom: "10px" }}
-                    />
-                    <TextField
-                      id="standard-basic"
-                      label="التفاصيل"
-                      variant="standard"
-                      style={{ width: "100%" }}
-                    />
-                  </ModalComponent>
-                )}
+                    <Button
+                      variant="outlined"
+                      style={{
+                        background: task.isCompleted
+                          ? "rgb(139, 195, 74)"
+                          : "white",
+                        border: "3px solid rgb(139, 195, 74)",
+                        borderRadius: "50%",
+                        minWidth: "35px",
+                        padding: "5px",
+                      }}
+                      onClick={() => handlingCompletingClick(task.id)}
+                    >
+                      <CheckIcon
+                        style={{
+                          color: task.isCompleted
+                            ? "white"
+                            : "rgb(139, 195, 74)",
+                        }}
+                      />
+                    </Button>
 
-                <Button
-                  variant="outlined"
-                  style={{
-                    background: "white",
-                    border: "3px solid rgb(178 60 23)",
-                    borderRadius: "50%",
-                    minWidth: "35px",
-                    padding: "5px",
-                  }}
-                  onClick={() => setSelectedTaskIdForDelete(task.id)}
-                >
-                  <DeleteOutlineIcon />
-                </Button>
-                {selectedTaskIdForDelete === task.id && (
-                  <ModalComponent
-                    title="هل أنت متأكد من رغبتك في حذف المهمة؟"
-                    closeTitle="إغلاق"
-                    confirmTitle="نعم، قم بالحذف"
-                    DeleteTask={() => handleDeleteTask(task.id)}
-                    handleClose={() => setSelectedTaskIdForDelete(null)}
-                  >
-                    لا يمكنك التراجع عن الحذف بعد إتمامه
-                  </ModalComponent>
-                )}
+                    <Button
+                      variant="outlined"
+                      style={{
+                        background: "white",
+                        border: "3px solid rgb(23, 105, 170)",
+                        borderRadius: "50%",
+                        minWidth: "35px",
+                        padding: "5px",
+                      }}
+                      onClick={() => {
+                        setSelectedTaskIdForEdit(task.id);
+                        setEditData({
+                          title: task.title,
+                          description: task.description,
+                        });
+                      }}
+                    >
+                      <EditOutlinedIcon style={{ color: "rgb(178, 60, 23)" }} />
+                    </Button>
+                    {selectedTaskIdForEdit === task.id && (
+                      <ModalComponent
+                        title="تعديل مهمة"
+                        closeTitle="إغلاق"
+                        confirmTitle="تأكيد"
+                        handleAction={() => handleEditTask(task.id)}
+                        handleClose={() => {
+                          setSelectedTaskIdForEdit(null);
+                        }}
+                      >
+                        <TextField
+                          id="standard-basic"
+                          label="عنوان المهمة"
+                          variant="standard"
+                          style={{ width: "100%", marginBottom: "10px" }}
+                          value={editData.title}
+                          onChange={(event) => {
+                            setEditData({
+                              ...editData,
+                              title: event.target.value,
+                            });
+                          }}
+                        />
+                        <TextField
+                          id="standard-basic"
+                          label="التفاصيل"
+                          variant="standard"
+                          style={{ width: "100%" }}
+                          value={editData.description}
+                          onChange={(event) => {
+                            setEditData({
+                              ...editData,
+                              description: event.target.value,
+                            });
+                          }}
+                        />
+                      </ModalComponent>
+                    )}
+
+                    <Button
+                      variant="outlined"
+                      style={{
+                        background: "white",
+                        border: "3px solid rgb(178 60 23)",
+                        borderRadius: "50%",
+                        minWidth: "35px",
+                        padding: "5px",
+                      }}
+                      onClick={() => setSelectedTaskIdForDelete(task.id)}
+                    >
+                      <DeleteOutlineIcon />
+                    </Button>
+                    {selectedTaskIdForDelete === task.id && (
+                      <ModalComponent
+                        title="هل أنت متأكد من رغبتك في حذف المهمة؟"
+                        closeTitle="إغلاق"
+                        confirmTitle="نعم، قم بالحذف"
+                        handleAction={() => handleDeleteTask(task.id)}
+                        handleClose={() => setSelectedTaskIdForDelete(null)}
+                      >
+                        لا يمكنك التراجع عن الحذف بعد إتمامه
+                      </ModalComponent>
+                    )}
+                  </div>
+                </Typography>
               </div>
-            </Typography>
+
+              <p
+                style={{
+                  margin: 0,
+                  textAlign: "right",
+                  color: "#c8c8c8",
+                  fontSize: "12px",
+                }}
+              >
+                {task.description}
+              </p>
+            </Box>
           </Box>
         );
       })}
