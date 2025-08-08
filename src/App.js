@@ -6,6 +6,8 @@ import "@fontsource/alexandria";
 import { useState, useEffect } from "react";
 import { TaskContext } from "./UseContexts/TaskContext";
 import { SelectedUseContext } from "./UseContexts/SelectedUseContext";
+import SnackBar from "./Components/SnackBar";
+import { ToastContext } from "./UseContexts/ToastContext";
 
 // Setting the Theme
 const theme = createTheme({
@@ -36,23 +38,38 @@ function App() {
   }, [tasks]);
 
   const [selected, setSelected] = useState("all");
+
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState("");
+
+  function showHideToast(message) {
+    setOpen(true);
+    setMessage(message);
+    setTimeout(() => {
+      setOpen(false);
+    }, 2000);
+  }
+
   return (
     <ThemeProvider theme={theme}>
       <TaskContext.Provider value={[tasks, setTasks]}>
         <SelectedUseContext.Provider value={[selected, setSelected]}>
-          <div
-            className="App"
-            style={{
-              direction: "rtl",
-              backgroundColor: "rgb(25, 27, 31)",
-              height: "100vh",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <ToDoBox />
-          </div>
+          <ToastContext value={{ showHideToast }}>
+            <div
+              className="App"
+              style={{
+                direction: "rtl",
+                backgroundColor: "rgb(25, 27, 31)",
+                height: "100vh",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <ToDoBox />
+            </div>
+            <SnackBar open={open} message={message} />
+          </ToastContext>
         </SelectedUseContext.Provider>
       </TaskContext.Provider>
     </ThemeProvider>

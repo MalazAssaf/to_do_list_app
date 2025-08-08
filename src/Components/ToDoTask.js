@@ -1,7 +1,7 @@
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
-import { useContext, useState } from "react";
+import { useContext, useState, useMemo } from "react";
 import { Box, Typography } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
@@ -9,11 +9,13 @@ import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import ModalComponent from "./ModalComponent";
 import { TaskContext } from "../UseContexts/TaskContext";
 import { SelectedUseContext } from "../UseContexts/SelectedUseContext";
+import { ToastContext } from "../UseContexts/ToastContext";
 
 export default function ToDoTask() {
   // Use Contexts
   const [tasks, setTasks] = useContext(TaskContext);
   const [selected] = useContext(SelectedUseContext);
+  const { showHideToast } = useContext(ToastContext);
 
   // Use State
   const [inputValue, setInputValue] = useState("");
@@ -25,19 +27,28 @@ export default function ToDoTask() {
   });
 
   // Filtering the Tasks based on completing state
-  let selectedTask;
+  let selectedTasks;
+  // Refactoring -> Using Use Memo to cache the computation
+  // instead of re-computing them whenever a rerender occurrs
+  const completedTasks = useMemo(() => {
+    return tasks.filter((task) => task.isCompleted);
+  }, [tasks]);
+
+  const notCompletedTasks = useMemo(() => {
+    return tasks.filter((task) => !task.isCompleted);
+  }, [tasks]);
   switch (selected) {
     case 1:
-      selectedTask = tasks;
+      selectedTasks = tasks;
       break;
     case 2:
-      selectedTask = tasks.filter((task) => task.isCompleted);
+      selectedTasks = completedTasks;
       break;
     case 3:
-      selectedTask = tasks.filter((task) => !task.isCompleted);
+      selectedTasks = notCompletedTasks;
       break;
     default:
-      selectedTask = [...tasks];
+      selectedTasks = [...tasks];
   }
 
   // Handling Functions
@@ -49,11 +60,13 @@ export default function ToDoTask() {
       isCompleted: false,
     };
     setTasks([...tasks, newTask]);
+    showHideToast("تمت اضافة المهمة بنجاح");
     setInputValue("");
   };
 
   function handleDeleteTask(id) {
     setTasks([...tasks.filter((task) => task.id !== id)]);
+    showHideToast("تم الحذف بنجاح");
   }
 
   function handleEditTask(id) {
@@ -68,6 +81,7 @@ export default function ToDoTask() {
           : task
       )
     );
+    showHideToast("تم تعديل المهمة بنجاح");
     setSelectedTaskIdForEdit(null); // Closing edit modal
   }
 
@@ -77,6 +91,7 @@ export default function ToDoTask() {
         task.id === id ? { ...task, isCompleted: !task.isCompleted } : task
       )
     );
+    showHideToast("تم تعديل حالة المهمة بنجاح");
   }
 
   // ======== Handling Functions =========
@@ -91,7 +106,7 @@ export default function ToDoTask() {
         margin: "20px 0",
       }}
     >
-      {selectedTask.map((task) => {
+      {selectedTasks.map((task) => {
         return (
           <Box
             className="ToDoTask"
