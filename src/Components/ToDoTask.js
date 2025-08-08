@@ -1,16 +1,21 @@
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import ModalComponent from "./ModalComponent";
-import Paper from "@mui/material/Paper";
+import { TaskContext } from "../UseContexts/TaskContext";
+import { SelectedUseContext } from "../UseContexts/SelectedUseContext";
 
 export default function ToDoTask() {
-  const [tasks, setTasks] = useState([]);
+  // Use Contexts
+  const [tasks, setTasks] = useContext(TaskContext);
+  const [selected] = useContext(SelectedUseContext);
+
+  // Use State
   const [inputValue, setInputValue] = useState("");
   const [selectedTaskIdForDelete, setSelectedTaskIdForDelete] = useState(null);
   const [selectedTaskIdForEdit, setSelectedTaskIdForEdit] = useState(null);
@@ -19,6 +24,23 @@ export default function ToDoTask() {
     description: "",
   });
 
+  // Filtering the Tasks based on completing state
+  let selectedTask;
+  switch (selected) {
+    case 1:
+      selectedTask = tasks;
+      break;
+    case 2:
+      selectedTask = tasks.filter((task) => task.isCompleted);
+      break;
+    case 3:
+      selectedTask = tasks.filter((task) => !task.isCompleted);
+      break;
+    default:
+      selectedTask = [...tasks];
+  }
+
+  // Handling Functions
   const handleAddTask = () => {
     const newTask = {
       id: Date.now(),
@@ -47,10 +69,8 @@ export default function ToDoTask() {
       )
     );
     setSelectedTaskIdForEdit(null); // Closing edit modal
-    // setEditData({ title: "", description: "" }); // Removing the input from previous time
   }
 
-  // Handling Completing Click
   function handlingCompletingClick(id) {
     setTasks(
       tasks.map((task) =>
@@ -59,6 +79,8 @@ export default function ToDoTask() {
     );
   }
 
+  // ======== Handling Functions =========
+
   return (
     <Stack
       direction="column"
@@ -66,26 +88,22 @@ export default function ToDoTask() {
       sx={{
         justifyContent: "space-evenly",
         width: "100%",
-        margin: "20px",
+        margin: "20px 0",
       }}
     >
-      {tasks.map((task) => {
+      {selectedTask.map((task) => {
         return (
           <Box
+            className="ToDoTask"
             key={task.id}
             sx={{
-              padding: "10px",
+              padding: "16px",
               overflow: "hidden",
-              width: "90%",
+              width: "88%",
               margin: "10px auto !important",
               bgcolor: "rgb(40 53 147)",
               color: "white",
               borderRadius: 1,
-              transition: "all 0.3s ease",
-              "&:hover": {
-                transform: "scaleY(1.05)",
-                boxShadow: 6,
-              },
             }}
           >
             <Box sx={{ transform: "scale(1)", transition: "none" }}>
@@ -114,6 +132,7 @@ export default function ToDoTask() {
                     }}
                   >
                     <Button
+                      className="icon"
                       variant="outlined"
                       style={{
                         background: task.isCompleted
@@ -136,6 +155,7 @@ export default function ToDoTask() {
                     </Button>
 
                     <Button
+                      className="icon"
                       variant="outlined"
                       style={{
                         background: "white",
@@ -194,6 +214,7 @@ export default function ToDoTask() {
                     )}
 
                     <Button
+                      className="icon"
                       variant="outlined"
                       style={{
                         background: "white",
@@ -260,15 +281,14 @@ export default function ToDoTask() {
           onClick={handleAddTask}
           variant="contained"
           style={{
-            fontSize: "20px",
             width: "30%",
-            color: "white",
+            color: "rba(166,166,166)",
             background: "primary",
             margin: "0",
           }}
           disabled={inputValue.length > 0 ? false : true} // Connecting it with input state
         >
-          اضافة
+          إضافة
         </Button>
       </Stack>
     </Stack>

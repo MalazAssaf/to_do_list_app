@@ -1,6 +1,7 @@
 import Button from "@mui/material/Button";
 import ButtonGroup from "@mui/material/ButtonGroup";
-import { useState } from "react";
+import { useContext } from "react";
+import { SelectedUseContext } from "../UseContexts/SelectedUseContext";
 
 const buttons = [
   {
@@ -18,7 +19,7 @@ const buttons = [
 ];
 
 export default function NavBar() {
-  const [selected, setSelected] = useState("all");
+  const [selected, setSelected] = useContext(SelectedUseContext);
 
   const buttonsList = buttons.map((button) => {
     return (

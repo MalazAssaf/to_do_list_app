@@ -36,3 +36,40 @@
     transform: rotate(360deg);
   }
 }
+
+.ToDoTask{
+  transition: all 0.2s !important;
+}
+
+.ToDoTask:hover{
+  padding-top: 30px;
+  padding-bottom: 30px;
+  box-shadow: 0px 7px 7px rgba(0, 0, 0, 0.4);
+}
+
+.icon{
+    transition: all 0.2s !important;
+}
+
+.icon:hover{
+  background-color: #cdcdcd !important;
+  box-shadow: 0px 7px 7px rgba(0, 0, 0, 0.4);
+}
+
+@font-face{
+  font-family: Alex;
+  src: url("/public/fonts/Alexandria-Bold.ttf");
+  font-weight: 900;
+}
+
+@font-face{
+  font-family: Alex;
+  src: url("/public/fonts/Alexandria-Light.ttf");
+  font-weight: 100;
+}
+
+@font-face{
+  font-family: Alex;
+  src: url("/public/fonts/Alexandria-Regular.ttf");
+  font-weight: 400;
+}

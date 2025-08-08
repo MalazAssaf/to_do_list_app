@@ -18,7 +18,7 @@ export default function ToDoBox() {
         overflow: "scroll",
       }}
     >
-      <h1 style={{ fontSize: "70px", margin: "0" }}>مهامي</h1>
+      <h1 style={{ fontSize: "60px", margin: "0" }}>مهامي</h1>
       <hr style={{ marginBottom: "20px" }}></hr>
       <div
         style={{
