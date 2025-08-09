@@ -3,11 +3,9 @@ import ToDoBox from "./Components/ToDoBox";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { pink, red } from "@mui/material/colors";
 import "@fontsource/alexandria";
-import { useState, useEffect } from "react";
-import { TaskContext } from "./UseContexts/TaskContext";
-import { SelectedUseContext } from "./UseContexts/SelectedUseContext";
-import SnackBar from "./Components/SnackBar";
-import { ToastContext } from "./UseContexts/ToastContext";
+import { TaskProvider } from "./UseContexts/TaskContext";
+import { SelectorProvider } from "./UseContexts/SelectedContext";
+import { ToastProvider } from "./UseContexts/ToastContext";
 
 // Setting the Theme
 const theme = createTheme({
@@ -26,35 +24,11 @@ const theme = createTheme({
 });
 
 function App() {
-  // Setting the value of the task from the local storage when rendering
-  const [tasks, setTasks] = useState(() => {
-    const stored = localStorage.getItem("tasks");
-    return stored ? JSON.parse(stored) : [];
-  });
-
-  // Using useEffect to change the tasks in the local storage whenever a change occurrs
-  useEffect(() => {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-  }, [tasks]);
-
-  const [selected, setSelected] = useState("all");
-
-  const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState("");
-
-  function showHideToast(message) {
-    setOpen(true);
-    setMessage(message);
-    setTimeout(() => {
-      setOpen(false);
-    }, 2000);
-  }
-
   return (
     <ThemeProvider theme={theme}>
-      <TaskContext.Provider value={[tasks, setTasks]}>
-        <SelectedUseContext.Provider value={[selected, setSelected]}>
-          <ToastContext value={{ showHideToast }}>
+      <TaskProvider>
+        <SelectorProvider>
+          <ToastProvider>
             <div
               className="App"
               style={{
@@ -68,10 +42,9 @@ function App() {
             >
               <ToDoBox />
             </div>
-            <SnackBar open={open} message={message} />
-          </ToastContext>
-        </SelectedUseContext.Provider>
-      </TaskContext.Provider>
+          </ToastProvider>
+        </SelectorProvider>
+      </TaskProvider>
     </ThemeProvider>
   );
 }

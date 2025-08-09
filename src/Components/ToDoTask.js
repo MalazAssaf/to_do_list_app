@@ -1,21 +1,21 @@
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
-import { useContext, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Box, Typography } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import ModalComponent from "./ModalComponent";
-import { TaskContext } from "../UseContexts/TaskContext";
-import { SelectedUseContext } from "../UseContexts/SelectedUseContext";
-import { ToastContext } from "../UseContexts/ToastContext";
+import { useTaskContext } from "../UseContexts/TaskContext";
+import { useSelectContext } from "../UseContexts/SelectedContext";
+import { useToastContext } from "../UseContexts/ToastContext";
 
 export default function ToDoTask() {
-  // Use Contexts
-  const [tasks, setTasks] = useContext(TaskContext);
-  const [selected] = useContext(SelectedUseContext);
-  const { showHideToast } = useContext(ToastContext);
+  // Use Contexts From The Providers
+  const [tasks, setTasks] = useTaskContext();
+  const [selected] = useSelectContext();
+  const { showHideToast } = useToastContext();
 
   // Use State
   const [inputValue, setInputValue] = useState("");
