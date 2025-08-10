@@ -6,9 +6,9 @@ const SelectedUseContext = createContext("all");
 export const SelectorProvider = ({ children }) => {
   const [selected, setSelected] = useState("all");
   return (
-    <SelectedUseContext value={[selected, setSelected]}>
+    <SelectedUseContext.Provider value={[selected, setSelected]}>
       {children}
-    </SelectedUseContext>
+    </SelectedUseContext.Provider>
   );
 };
 

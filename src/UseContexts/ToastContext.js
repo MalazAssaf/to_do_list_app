@@ -16,10 +16,10 @@ export const ToastProvider = ({ children }) => {
     }, 2000);
   }
   return (
-    <ToastContext value={{ showHideToast }}>
+    <ToastContext.Provider value={{ showHideToast }}>
       <SnackBar open={open} message={message} />
       {children}
-    </ToastContext>
+    </ToastContext.Provider>
   );
 };
 

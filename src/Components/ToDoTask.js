@@ -1,7 +1,7 @@
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useReducer, useEffect } from "react";
 import { Box, Typography } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
@@ -13,7 +13,7 @@ import { useToastContext } from "../UseContexts/ToastContext";
 
 export default function ToDoTask() {
   // Use Contexts From The Providers
-  const [tasks, setTasks] = useTaskContext();
+  const [tasks, dispatch] = useTaskContext();
   const [selected] = useSelectContext();
   const { showHideToast } = useToastContext();
 
@@ -37,6 +37,7 @@ export default function ToDoTask() {
   const notCompletedTasks = useMemo(() => {
     return tasks.filter((task) => !task.isCompleted);
   }, [tasks]);
+
   switch (selected) {
     case 1:
       selectedTasks = tasks;
@@ -53,44 +54,31 @@ export default function ToDoTask() {
 
   // Handling Functions
   const handleAddTask = () => {
-    const newTask = {
-      id: Date.now(),
-      title: inputValue,
-      description: "",
-      isCompleted: false,
-    };
-    setTasks([...tasks, newTask]);
+    dispatch({ type: "add", payload: { title: inputValue } });
     showHideToast("تمت اضافة المهمة بنجاح");
     setInputValue("");
   };
 
   function handleDeleteTask(id) {
-    setTasks([...tasks.filter((task) => task.id !== id)]);
+    dispatch({ type: "delete", payload: { id } });
     showHideToast("تم الحذف بنجاح");
   }
 
   function handleEditTask(id) {
-    setTasks(
-      tasks.map((task) =>
-        task.id === id
-          ? {
-              ...task,
-              title: editData.title,
-              description: editData.description,
-            }
-          : task
-      )
-    );
+    dispatch({
+      type: "edit",
+      payload: {
+        id,
+        newTitle: editData.title,
+        newDescription: editData.description,
+      },
+    });
     showHideToast("تم تعديل المهمة بنجاح");
     setSelectedTaskIdForEdit(null); // Closing edit modal
   }
 
   function handlingCompletingClick(id) {
-    setTasks(
-      tasks.map((task) =>
-        task.id === id ? { ...task, isCompleted: !task.isCompleted } : task
-      )
-    );
+    dispatch({ type: "toggleCompleted", payload: { id } });
     showHideToast("تم تعديل حالة المهمة بنجاح");
   }
 
