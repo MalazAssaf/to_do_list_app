@@ -5,7 +5,7 @@ A simple, clean React app to help you manage your daily tasks.
 
 🔗 **Live Demo**  
 Try it out here:  
-👉 https://astounding-raindrop-3a655d.netlify.app/
+👉 https://to-do-list-by-malaz.netlify.app/
 
 ---
 
