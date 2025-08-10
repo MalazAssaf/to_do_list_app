@@ -1,70 +1,53 @@
-# Getting Started with Create React App
+🌟 **To-Do List App**  
+A simple, clean React app to help you manage your daily tasks.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+---
 
-## Available Scripts
+🔗 **Live Demo**  
+Try it out here:  
+👉 https://astounding-raindrop-3a655d.netlify.app/
 
-In the project directory, you can run:
+---
 
-### `npm start`
+📖 **Overview**  
+This is a responsive To-Do List app built with React and Material UI.  
+It lets you:  
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Add new tasks  
+- Edit existing tasks  
+- Mark tasks as completed or uncompleted  
+- Delete tasks you no longer need  
+- Filter tasks to show all, completed, or pending  
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The app uses React hooks and Context to manage and share state efficiently, while Material UI provides a clean and modern interface.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+🚀 **Features**  
 
-### `npm run build`
+📝 **Task Management**  
+- Add, edit, and delete tasks  
+- Toggle tasks between completed and uncompleted  
+- Filter tasks based on their completion status  
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+⚙️ **React Hooks & State Management**  
+- Efficient use of `useState`, `useReducer`, and `useContext` for managing task data  
+- `useEffect` used for handling side effects (like saving to local storage)  
+- `useMemo` optimizes rendering performance  
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+🎨 **UI & Styling**  
+- Built with Material UI for responsive and accessible components  
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+💻 **Built With**  
+- React – Front-end library  
+- Material UI – Component library and styling  
+- JavaScript (ES6+) – App logic and state management  
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+🎯 **Purpose**  
+This project is a hands-on React app demonstrating modern hooks, context for state sharing, and UI design with Material UI, focused on building a practical To-Do List with all essential features.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
